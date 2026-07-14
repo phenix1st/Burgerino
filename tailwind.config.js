@@ -1,0 +1,61 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#F37021",
+        "primary-hover": "#D66B2F",
+        background: "#FFF7F1",
+        "surface-cream": "#F8F2E5",
+        heading: "#2B2B2B",
+        "body-text": "#6B6B6B",
+        "card-border": "#F3E2D1",
+        secondary: "#F58A3A",
+        "on-surface-variant": "#6B6B6B",
+        outline: "#F3E2D1",
+      },
+      borderRadius: {
+        DEFAULT: "0.5rem",
+        lg: "0.5rem",
+        xl: "0.75rem",
+        full: "9999px",
+      },
+      spacing: {
+        "stack-md": "24px",
+        "stack-lg": "48px",
+        gutter: "16px",
+        "margin-mobile": "20px",
+        "margin-desktop": "64px",
+        unit: "4px",
+        "stack-sm": "8px",
+      },
+      fontFamily: {
+        arabic: ["Cairo", "sans-serif"],
+        "label-bold": ["Space Grotesk", "sans-serif"],
+        "headline-lg": ["Anybody", "sans-serif"],
+        "price-tag": ["Anybody", "sans-serif"],
+        "display-lg": ["Anybody", "sans-serif"],
+        "headline-lg-mobile": ["Anybody", "sans-serif"],
+        "headline-md": ["Anybody", "sans-serif"],
+        "body-lg": ["Work Sans", "sans-serif"],
+        "body-md": ["Work Sans", "sans-serif"],
+      },
+      fontSize: {
+        "label-bold": ["14px", { lineHeight: "1.2", fontWeight: "700" }],
+        "headline-lg": ["48px", { lineHeight: "1.2", fontWeight: "800" }],
+        "price-tag": ["24px", { lineHeight: "1.0", fontWeight: "900" }],
+        "display-lg": ["72px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "900" }],
+        "headline-lg-mobile": ["36px", { lineHeight: "1.2", fontWeight: "800" }],
+        "headline-md": ["32px", { lineHeight: "1.2", fontWeight: "700" }],
+        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "500" }],
+        "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+      },
+    },
+  },
+  plugins: [],
+};

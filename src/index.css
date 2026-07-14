@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-body-text overflow-x-hidden;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* ── Marquee ─────────────────────────────── */
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 22s linear infinite;
+  }
+
+  /* ── Fade-up entrance ───────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeUp {
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  /* ── Pulse scale ────────────────────────── */
+  @keyframes pulseScale {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.05); }
+  }
+  .animate-pulse-scale {
+    animation: pulseScale 2s ease-in-out infinite;
+  }
+
+  /* ── Patterns & shadows ──────────────────── */
+  .checkered-top-orange {
+    background-image:
+      linear-gradient(45deg, #F37021 25%, transparent 25%),
+      linear-gradient(-45deg, #F37021 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #F37021 75%),
+      linear-gradient(-45deg, transparent 75%, #F37021 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    background-color: #F3E2D1;
+  }
+
+  .retro-shadow-orange { box-shadow: 8px 8px 0px 0px rgba(243,112,33,0.2); }
+  .retro-shadow-sm-orange { box-shadow: 4px 4px 0px 0px rgba(243,112,33,0.2); }
+  .retro-shadow-hard { box-shadow: 8px 8px 0px 0px #2B2B2B; }
+
+  .starburst {
+    clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  }
+  .star-badge {
+    clip-path: polygon(50% 0%,63% 38%,100% 38%,69% 59%,82% 100%,50% 75%,18% 100%,31% 59%,0% 38%,37% 38%);
+  }
+  .diner-dotted {
+    background-image: radial-gradient(circle, #F3E2D1 2px, transparent 1px);
+    background-size: 8px 8px;
+    background-position: 0 50%;
+    background-repeat: repeat-x;
+  }
+
+  .hard-press:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+  }
+  .clipboard-tilt { transform: rotate(-2deg); }
+  .primary-gradient { background: linear-gradient(135deg, #F37021 0%, #F58A3A 100%); }
+
+  /* ── Section divider ─────────────────────── */
+  .section-divider {
+    height: 8px;
+    background: repeating-linear-gradient(
+      90deg,
+      #F37021 0px,
+      #F37021 20px,
+      #2B2B2B 20px,
+      #2B2B2B 40px
+    );
+  }
+
+  /* ── Glass card ──────────────────────────── */
+  .glass-card {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(243,112,33,0.2);
+  }
+}
